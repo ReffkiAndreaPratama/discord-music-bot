@@ -1,18 +1,21 @@
-# syntax=docker/dockerfile:1
-FROM node:22-bookworm-slim AS build
-WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
-COPY tsconfig.json ./
-COPY src ./src
-RUN npm run build
+FROM node:20-slim
 
-FROM node:22-bookworm-slim AS runtime
-ENV NODE_ENV=production
+# Install ffmpeg dan yt-dlp
+RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    python3 \
+    python3-pip \
+    curl \
+    --no-install-recommends && \
+    pip3 install yt-dlp --break-system-packages && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
-COPY --from=build /app/dist ./dist
-RUN mkdir -p /app/data && chown -R node:node /app
-USER node
-CMD ["node", "dist/index.js"]
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+CMD ["npm", "run", "dev"]
