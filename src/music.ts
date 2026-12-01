@@ -165,7 +165,7 @@ export function initDistube(client: Client): void {
     plugins: [
       new YouTubePlugin(),
       new SoundCloudPlugin(),
-      new YtDlpPlugin({ update: false, binaryPath: "d:\\tools\\yt-dlp.exe" }),
+      new YtDlpPlugin({ update: false }),
     ],
     emitNewSongOnly: false,
     emitAddSongWhenCreatingQueue: false,

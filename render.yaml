@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: discord-music-bot
+    env: node
+    buildCommand: apt-get update && apt-get install -y ffmpeg python3 python3-pip && pip3 install yt-dlp && npm install
+    startCommand: npm run dev
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: DEFAULT_VOLUME
+        value: "0.6"
+      - key: IDLE_LEAVE_SECONDS
+        value: "300"
+      - key: MAX_QUEUE
+        value: "100"
